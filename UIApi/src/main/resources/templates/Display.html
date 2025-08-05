@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>User List</title>
+    <style>
+        body { font-family: Arial; background: #f0f8ff; padding: 20px; }
+        h2 { text-align: center; }
+        .user-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+        .card {
+            width: 250px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 8px #ccc;
+            padding: 15px;
+            text-align: center;
+        }
+        img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+        .card h3 { margin: 10px 0 5px 0; }
+        .card p { margin: 0; font-size: 14px; color: #555; }
+        a { display: block; text-align: center; margin-top: 20px; text-decoration: none; color: #007bff; }
+    </style>
+</head>
+<body>
+
+<h2>User List from External API</h2>
+
+<div class="user-list">
+    <div class="card" th:each="user : ${users}">
+        <img th:src="${user.image}" alt="User Image" />
+        <h3 th:text="${user.firstName + ' ' + user.lastName}">User Name</h3>
+        <p th:text="'Email: ' + ${user.email}"></p>
+        <p th:text="'Age: ' + ${user.age}"></p>
+    </div>
+</div>
+
+<a th:href="@{/home}">Back to Home</a>
+
+</body>
+</html>

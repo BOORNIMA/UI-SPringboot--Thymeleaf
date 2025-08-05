@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>User List</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f4; padding: 30px; }
+        .user-card { background: white; padding: 20px; margin: 10px; border-radius: 10px; box-shadow: 0 0 10px #ccc; display: flex; align-items: center; }
+        .user-card img { width: 80px; height: 80px; border-radius: 50%; margin-right: 20px; }
+    </style>
+</head>
+<body>
+    <h2>User List</h2>
+    <div th:each="user : ${users}" class="user-card">
+        <img th:src="${user.image}" alt="Profile">
+        <div>
+            <p><strong th:text="${user.firstName} + ' ' + ${user.lastName}"></strong></p>
+            <p>Email: <span th:text="${user.email}"></span></p>
+        </div>
+    </div>
+</body>
+</html>
